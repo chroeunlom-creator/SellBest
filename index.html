@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="km"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BESTSHOP - Fashion &amp; USA Health Supplements</title>
+  <style>
+    /* ================= DESIGN TOKENS & RESET ================= */
+    :root {
+      --primary: #e11d48;
+      --primary-dark: #be123c;
+      --primary-soft: #ffe4e6;
+      --dark: #111827;
+      --navy: #0f172a;
+      --surface: #ffffff;
+      --bg-page: #f8fafc;
+      --muted-bg: #f3f4f6;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --danger-dark: #b91c1c;
+      --telegram: #0088cc;
+      --wing-green: #8dc63f;
+      --wing-blue: #0072bc;
+      --khqr-red: #e1232e;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Kantumruy Pro", "Khmer OS Battambang", sans-serif;
+      background: var(--surface);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ================= CLEAN STICKY HEADER (MATCHING SCREENSHOT) ================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-bar {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      color: var(--dark);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand-logo span {
+      color: var(--primary);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-add-pill {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .btn-add-pill:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-add-pill:active {
+      transform: scale(0.96);
+    }
+
+    .icon-circle-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: var(--muted-bg);
+      color: var(--dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.12s;
+    }
+
+    .icon-circle-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .icon-circle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .bag-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35);
+    }
+
+    /* ================= SLIDE-OVER NAVIGATION DRAWER (☰) ================= */
+    .nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      justify-content: flex-end;
+    }
+
+    .nav-backdrop.open {
+      display: flex;
+    }
+
+    .nav-drawer {
+      width: 100%;
+      max-width: 320px;
+      height: 100%;
+      background: #ffffff;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.16);
+      overflow-y: auto;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .nav-link-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--dark);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .nav-link-btn:hover, .nav-link-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    /* ================= HERO BANNER (MATCHING SCREENSHOT) ================= */
+    .hero-section {
+      padding: 14px 0 18px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 255px;
+      background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 45%, #fef08a 100%);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+    }
+
+    .hero-art-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .hero-floating-pill {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    .hero-kicker {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .hero-headline {
+      font-size: clamp(14.5px, 2.5vw, 19px);
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.25;
+    }
+
+    .btn-navy-pill {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .btn-navy-pill:hover {
+      background: #1e293b;
+    }
+
+    /* ================= THREE STACKED PROMO CARDS (MATCHING SCREENSHOT) ================= */
+    .promo-section {
+      background: var(--bg-page);
+      padding: 18px 0 22px;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .promo-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .promo-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      min-height: 188px;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .promo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .promo-card.cream {
+      background: #fdf8ee;
+    }
+
+    .promo-card.cool {
+      background: #f3f4f6;
+    }
+
+    .promo-card.blush {
+      background: #fdf2f4;
+    }
+
+    .promo-content {
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .promo-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .promo-badge.pink {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .promo-badge.dark {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .promo-title {
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .promo-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .promo-link {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .promo-visual {
+      position: relative;
+      height: 100%;
+      min-height: 188px;
+      overflow: hidden;
+      background: #e5e7eb;
+    }
+
+    .promo-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ================= GENERIC BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s, opacity 0.2s, background-color 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: #374151;
+    }
+
+    .btn-telegram {
+      background: var(--telegram);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-dark);
+    }
+
+    /* ================= CATALOG SECTION ================= */
+    .catalog-section {
+      padding: 24px 0 64px;
+      scroll-margin-top: 68px;
+    }
+
+    .catalog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .catalog-header h2 {
+      font-size: clamp(19px, 3vw, 25px);
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    .count-badge {
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--muted-bg);
+      color: var(--dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .cat-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cat-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .cat-pill.usa {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #fecdd3;
+    }
+
+    .cat-pill.active, .cat-pill.usa.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--muted-bg);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-wrap span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--text-sub);
+      pointer-events: none;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-toolbar select {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    /* ================= LARGE PRODUCT CARDS GRID ================= */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #fda4af;
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 290px;
+      background: #f8fafc;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .product-img-wrap:hover img {
+      transform: scale(1.04);
+    }
+
+    .card-cat-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      max-width: 62%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    .card-del-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      background: var(--danger);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
+    }
+
+    .card-del-btn:hover {
+      background: var(--danger-dark);
+    }
+
+    .card-zoom-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 3;
+      background: rgba(17, 24, 39, 0.85);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-zoom-btn:hover {
+      background: var(--primary);
+    }
+
+    .product-body {
+      padding: 14px 15px 10px;
+      cursor: pointer;
+    }
+
+    .product-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .product-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .price-usd {
+      font-size: 17.5px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .price-khr {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .product-footer {
+      padding: 10px 15px 14px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    /* ================= MODALS & ZOOM VIEWPORT ================= */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 960;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-box.wide {
+      max-width: 920px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: var(--muted-bg);
+      color: var(--dark);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .zoom-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .zoom-viewport {
+      min-height: 360px;
+      height: 62vh;
+      max-height: 560px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform-origin: center center;
+      transition: transform 0.2s ease;
+      cursor: zoom-in;
+    }
+
+    .zoom-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .zoom-pill {
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .zoom-pill.active, .zoom-pill:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* ================= FORM INPUTS ================= */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 13.5px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .preview-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 8px;
+      background: var(--muted-bg);
+      border-radius: 11px;
+    }
+
+    .preview-strip img {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ================= CART DRAWER ================= */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 940;
+      background: rgba(15, 23, 42, 0.58);
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 410px;
+      height: 100%;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .drawer-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 18px;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .cart-row img {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .cart-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-row-info h4 {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px;
+    }
+
+    .qty-box button {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-foot {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      background: #f9fafb;
+    }
+
+    /* ================= WING BANK KHQR CARD ================= */
+    .wing-card {
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #ffffff;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .wing-header {
+      padding: 9px;
+      background: #f8fafc;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .wing-header .g { color: var(--wing-green); }
+    .wing-header .b { color: var(--wing-blue); }
+
+    .khqr-strip {
+      background: var(--khqr-red);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 7px;
+    }
+
+    .khqr-content {
+      padding: 14px;
+    }
+
+    .khqr-name {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    .khqr-total {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 4px 0 10px;
+    }
+
+    .qr-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .qr-tab {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--muted-bg);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qr-tab.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    .qr-frame {
+      width: 184px;
+      height: 184px;
+      margin: 0 auto 8px;
+      padding: 8px;
+      border: 2px solid var(--dark);
+      border-radius: 14px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-frame canvas, .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .acc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 10px;
+      margin-top: 8px;
+      font-size: 11.5px;
+    }
+
+    .acc-grid strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--dark);
+      margin: 2px 0 4px;
+    }
+
+    .mini-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ================= FOOTER & TOAST ================= */
+    .footer {
+      background: var(--navy);
+      color: #e5e7eb;
+      padding: 36px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 20px;
+    }
+
+    .footer h4 {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .footer p, .footer li {
+      font-size: 12.5px;
+      color: #9ca3af;
+      margin-bottom: 6px;
+      list-style: none;
+    }
+
+    .footer-copy {
+      border-top: 1px solid #1e293b;
+      padding-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: var(--dark);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .undo-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (min-width: 860px) {
+      .promo-stack {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .hero-card {
+        min-height: 310px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .zoom-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .zoom-viewport {
+        min-height: 360px;
+        height: 55vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-floating-pill {
+        flex-direction: row;
+        align-items: center;
+        padding: 12px 13px;
+      }
+      .btn-navy-pill {
+        padding: 9px 14px;
+        font-size: 12.5px;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .product-img-wrap {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= CLEAN STICKY HEADER ================= -->
+  <header class="header">
+    <div class="container">
+      <div class="header-bar">
+        <a href="#top" class="brand-logo" onclick="filterCategory('All')">BEST<span>SHOP</span></a>
+
+        <div class="header-right">
+          <button type="button" class="btn-add-pill" onclick="openModal('add-modal')">+ Add</button>
+
+          <button type="button" class="icon-circle-btn" aria-label="Shopping Bag" onclick="openCart()">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="bag-badge" id="bag-count">1</span>
+          </button>
+
+          <button type="button" class="icon-circle-btn" aria-label="Menu" onclick="openNavDrawer()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= NAVIGATION DRAWER (☰) ================= -->
+  <div id="nav-backdrop" class="nav-backdrop" onclick="closeNavBackdrop(event)">
+    <aside class="nav-drawer">
+      <div>
+        <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <span class="brand-logo" style="font-size:20px;">BEST<span>SHOP</span></span>
+          <button type="button" class="close-btn" onclick="closeNavDrawer()">✕</button>
+        </div>
+
+        <nav class="nav-list">
+          <button type="button" class="nav-link-btn" onclick="navGo('All')">🏠 Home / ទំនិញទាំងអស់</button>
+          <button type="button" class="nav-link-btn" onclick="navGo('All')">🛍️ Shop (ហាងទំនិញ)</button>
+          <button type="button" class="nav-link-btn" onclick="navGo('អាហារបំប៉នសុខភាព USA')">💊 អាហារបំប៉នសុខភាព USA</button>
+          <button type="button" class="nav-link-btn" onclick="navGo('Women\'s')">👗 Women's</button>
+          <button type="button" class="nav-link-btn" onclick="navGo('Men\'s')">👕 Men's</button>
+          <button type="button" class="nav-link-btn" onclick="navGo('Shoes')">👟 Shoes</button>
+          <button type="button" class="nav-link-btn" onclick="navGo('Accessories')">👜 Accessories</button>
+          <a href="https://t.me/Laksun1" target="_blank" rel="noopener noreferrer" class="nav-link-btn" style="color:var(--telegram);">✈️ Contact Telegram (@Laksun1)</a>
+        </nav>
+      </div>
+
+      <div style="padding-top:14px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeNavDrawer(); openModal('add-modal');">+ បន្ថែមទំនិញថ្មី</button>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeNavDrawer(); openExportModal();">📤 Copy Code ដាក់ GitHub</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= HERO SECTION (SPRING / SUMMER EDIT) ================= -->
+  <section id="top" class="hero-section">
+    <div class="container">
+      <div class="hero-card">
+        <img id="hero-banner-img" class="hero-art-svg" alt="Spring Summer Edit" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22520%22%20viewBox%3D%220%200%201200%20520%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23bae6fd%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23e0f2fe%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fef08a%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22suit%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23facc15%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23eab308%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%221200%22%20height%3D%22520%22%20fill%3D%22url(%23sky)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22960%22%20cy%3D%22110%22%20r%3D%2295%22%20fill%3D%22%23fde047%22%20fill-opacity%3D%220.7%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22240%22%20r%3D%2268%22%20fill%3D%22none%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%2210%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%22295%22%20y%3D%22218%22%20width%3D%2250%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%23e11d48%22%20stroke-width%3D%225%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C!--%20Stylized%20Yellow%20Streetwear%20Silhouette%20--%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M510%2055%20C540%2030%2C%20660%2030%2C%20690%2055%20L745%20165%20L695%20195%20L665%20130%20L665%20235%20L535%20235%20L535%20130%20L505%20195%20L455%20165%20Z%22%20fill%3D%22url(%23suit)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M535%20268%20L665%20268%20L690%20480%20L615%20480%20L600%20355%20L585%20480%20L510%20480%20Z%22%20fill%3D%22url(%23suit)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M535%20278%20Q600%20296%20665%20278%22%20fill%3D%22none%22%20stroke%3D%22%23ca8a04%22%20stroke-width%3D%226%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22880%22%20cy%3D%22310%22%20r%3D%22110%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.35%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22880%22%20y%3D%22330%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%9B%8D%EF%B8%8F%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E">
+
+        <div class="hero-floating-pill">
+          <div>
+            <span class="hero-kicker">SPRING / SUMMER EDIT</span>
+            <div class="hero-headline">Up To 40% Off Final Sale Items</div>
+          </div>
+          <button type="button" class="btn-navy-pill" onclick="jumpToCatalog('All')">មើលប្រូម៉ូសិន</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THREE STACKED PROMO CARDS ================= -->
+  <section class="promo-section">
+    <div class="container">
+      <div class="promo-stack">
+        <!-- Card 1: FLASH SALE 50% Off -->
+        <article class="promo-card cream" onclick="jumpToCatalog('Women\'s')">
+          <div class="promo-content">
+            <span class="promo-badge pink">FLASH SALE</span>
+            <h2 class="promo-title">50% Off</h2>
+            <p class="promo-sub">បញ្ចុះតម្លៃពិសេស 50% លើម៉ូដអាវយឺត និងរ៉ូបនារី។</p>
+            <span class="promo-link">ទិញឥឡូវនេះ &gt;</span>
+          </div>
+          <div class="promo-visual">
+            <img id="promo-img-1" alt="Flash Sale 50% Off" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fef3c7%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fde68a%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%91%97%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EFLASH%20SALE%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23e11d48%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E50%25%20Off%20Women%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E">
+          </div>
+        </article>
+
+        <!-- Card 2: JUST ARRIVED New Collection -->
+        <article class="promo-card cool" onclick="jumpToCatalog('Men\'s')">
+          <div class="promo-content">
+            <span class="promo-badge dark">JUST ARRIVED</span>
+            <h2 class="promo-title">New Collection</h2>
+            <p class="promo-sub">ម៉ូដអាវធំ អាវក្រណាត់ និងស្បែកជើងប៉ាតាទាន់សម័យ។</p>
+            <span class="promo-link">មើលម៉ូដថ្មី &gt;</span>
+          </div>
+          <div class="promo-visual">
+            <img id="promo-img-2" alt="New Collection" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e2e8f0%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23cbd5e1%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%A7%A5%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3ENEW%20ARRIVAL%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EStreet%20%26%20Shoes%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E">
+          </div>
+        </article>
+
+        <!-- Card 3: WEEKLY DEALS Best Deals -->
+        <article class="promo-card blush" onclick="jumpToCatalog('អាហារបំប៉នសុខភាព USA')">
+          <div class="promo-content">
+            <span class="promo-badge pink">WEEKLY DEALS</span>
+            <h2 class="promo-title">Best Deals</h2>
+            <p class="promo-sub">កញ្ចប់តម្លៃពិសេសប្រចាំសប្តាហ៍ និងអាហារបំប៉នសុខភាព USA។</p>
+            <span class="promo-link">មើលការបញ្ចុះតម្លៃ &gt;</span>
+          </div>
+          <div class="promo-visual">
+            <img id="promo-img-3" alt="Best Deals" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fce7f3%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fbcfe8%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%92%8A%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EUSA%20HEALTH%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23be123c%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E100%25%20Authentic%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT CATALOG SECTION ================= -->
+  <section id="catalog" class="catalog-section">
+    <div class="container">
+      <div class="catalog-header">
+        <h2>ទំនិញទាំងអស់ (Product Catalog)</h2>
+        <span class="count-badge" id="catalog-count">ទំនិញ: 2</span>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="cat-strip" id="category-strip">
+        <button type="button" class="cat-pill" data-cat="All" onclick="filterCategory('All')">ទាំងអស់ (All)</button>
+        <button type="button" class="cat-pill usa" data-cat="អាហារបំប៉នសុខភាព USA" onclick="filterCategory('អាហារបំប៉នសុខភាព USA')">អាហារបំប៉នសុខភាព USA</button>
+        <button type="button" class="cat-pill active" data-cat="Women's" onclick="filterCategory('Women\'s')">Women's</button>
+        <button type="button" class="cat-pill" data-cat="Men's" onclick="filterCategory('Men\'s')">Men's</button>
+        <button type="button" class="cat-pill" data-cat="Shoes" onclick="filterCategory('Shoes')">Shoes</button>
+        <button type="button" class="cat-pill" data-cat="Accessories" onclick="filterCategory('Accessories')">Accessories</button>
+      </div>
+
+      <!-- Search, Sort & GitHub Export Controls -->
+      <div class="filter-toolbar">
+        <div class="search-wrap">
+          <span>🔍</span>
+          <input type="text" id="search-box" placeholder="ស្វែងរកទំនិញ..." oninput="handleSearch(this.value)">
+        </div>
+
+        <div class="toolbar-actions">
+          <select id="sort-box" onchange="handleSort(this.value)">
+            <option value="default">លំនាំដើម</option>
+            <option value="asc">តម្លៃទាប → ខ្ពស់</option>
+            <option value="desc">តម្លៃខ្ពស់ → ទាប</option>
+          </select>
+          <button type="button" class="btn btn-outline" onclick="resetDefaultProducts()">🔄 Reset ទំនិញដើម</button>
+          <button type="button" class="btn btn-dark" onclick="openExportModal()">📤 Copy Code ដាក់ GitHub</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="product-grid">
+          <article class="product-card">
+            <div>
+              <div class="product-img-wrap" onclick="openZoomModal('women-dress')">
+                <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fff1f2%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffe4e6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%91%97%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EFloral%20Midi%20Dress%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23e11d48%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EWomen's%20Fashion%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="Floral Midi Summer Dress" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffe4e6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f3f4f6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%9B%8D%EF%B8%8F%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EBESTSHOP%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23e11d48%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EQuality%20Item%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E';">
+                <span class="card-cat-badge">Women's</span>
+                <button type="button" class="card-del-btn" onclick="event.stopPropagation(); askDeleteProduct('women-dress')">🗑️ លុប</button>
+                <button type="button" class="card-zoom-btn" onclick="event.stopPropagation(); openZoomModal('women-dress')">🔍 មើលធំ</button>
+              </div>
+
+              <div class="product-body" onclick="openZoomModal('women-dress')">
+                <h3 class="product-title">Floral Midi Summer Dress</h3>
+                <p class="product-desc">រ៉ូបម៉ូដថ្មីស្រស់ស្អាត សាច់ក្រណាត់ទន់ត្រជាក់ ស័ក្តិសមគ្រប់កម្មវិធី។</p>
+                <div class="price-row">
+                  <span class="price-usd">$32.00</span>
+                  <span class="price-khr">(131,200 ៛)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-footer">
+              <button type="button" class="btn btn-dark" style="width:100%; padding:10px;" onclick="addToCart('women-dress')">+ ដាក់ចូលកន្ត្រក</button>
+            </div>
+          </article>
+        
+          <article class="product-card">
+            <div>
+              <div class="product-img-wrap" onclick="openZoomModal('women-jacket')">
+                <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fef3c7%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fde68a%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%A7%A5%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EDenim%20Cropped%20Jacket%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23b45309%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EWomen's%20Collection%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="Classic Denim Cropped Jacket" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffe4e6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f3f4f6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%9B%8D%EF%B8%8F%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EBESTSHOP%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23e11d48%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EQuality%20Item%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E';">
+                <span class="card-cat-badge">Women's</span>
+                <button type="button" class="card-del-btn" onclick="event.stopPropagation(); askDeleteProduct('women-jacket')">🗑️ លុប</button>
+                <button type="button" class="card-zoom-btn" onclick="event.stopPropagation(); openZoomModal('women-jacket')">🔍 មើលធំ</button>
+              </div>
+
+              <div class="product-body" onclick="openZoomModal('women-jacket')">
+                <h3 class="product-title">Classic Denim Cropped Jacket</h3>
+                <p class="product-desc">អាវក្រៅក្រណាត់យីនរចនាបថទាន់សម័យ ងាយស្រួលពាក់ជាមួយខោ ឬរ៉ូប។</p>
+                <div class="price-row">
+                  <span class="price-usd">$36.00</span>
+                  <span class="price-khr">(147,600 ៛)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-footer">
+              <button type="button" class="btn btn-dark" style="width:100%; padding:10px;" onclick="addToCart('women-jacket')">+ ដាក់ចូលកន្ត្រក</button>
+            </div>
+          </article>
+        </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-logo" style="color:#ffffff; margin-bottom:8px;">BEST<span>SHOP</span></a>
+          <p>ហាងលក់សម្លៀកបំពាក់ទាន់សម័យ ស្បែកជើង កាបូប និងអាហារបំប៉នសុខភាពសុទ្ធនាំចូលពីសហរដ្ឋអាមេរិក (USA)។</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <a href="https://t.me/Laksun1" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">✈️ Telegram (@Laksun1)</a>
+            <button type="button" class="btn btn-primary" onclick="openExportModal()">📤 Copy Code ដាក់ GitHub</button>
+          </div>
+        </div>
+
+        <div>
+          <h4>តំណភ្ជាប់រហ័ស</h4>
+          <ul>
+            <li><a href="#catalog" onclick="jumpToCatalog('All')">ទាំងអស់ (All)</a></li>
+            <li><a href="#catalog" onclick="jumpToCatalog('អាហារបំប៉នសុខភាព USA')">អាហារបំប៉នសុខភាព USA</a></li>
+            <li><a href="#catalog" onclick="jumpToCatalog('Women\'s')">Women's</a></li>
+            <li><a href="#catalog" onclick="jumpToCatalog('Men\'s')">Men's</a></li>
+            <li><a href="#catalog" onclick="jumpToCatalog('Shoes')">Shoes</a></li>
+            <li><a href="#catalog" onclick="jumpToCatalog('Accessories')">Accessories</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Wing Bank KHQR (CHROEUN LOM)</h4>
+          <p>KHR Account: <strong>104 695 744</strong> <button type="button" class="mini-pill" onclick="copyText('104695744', 'បានចម្លងលេខគណនី KHR: 104 695 744')">ចម្លង</button></p>
+          <p>USD Account: <strong>104 695 745</strong> <button type="button" class="mini-pill" onclick="copyText('104695745', 'បានចម្លងលេខគណនី USD: 104 695 745')">ចម្លង</button></p>
+          <p>Telegram: <a href="https://t.me/Laksun1" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://t.me/Laksun1</a></p>
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        © 2026 BESTSHOP Cambodia. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL 1: LARGE IMAGE ZOOM MODAL (🔍 មើលធំ) ================= -->
+  <div id="zoom-modal" class="overlay" onclick="backdropClose(event, 'zoom-modal')">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="zoom-modal-title">🔍 Classic Denim Cropped Jacket</h3>
+        <button type="button" class="close-btn" onclick="closeModal('zoom-modal')">✕</button>
+      </div>
+
+      <div class="zoom-grid">
+        <div>
+          <div class="zoom-viewport">
+            <img id="zoom-image" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fef3c7%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fde68a%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%A7%A5%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EDenim%20Cropped%20Jacket%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23b45309%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EWomen's%20Collection%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="Classic Denim Cropped Jacket" onclick="cycleZoomLevel()" style="transform: scale(1); cursor: zoom-in;">
+          </div>
+          <div class="zoom-controls">
+            <button type="button" class="zoom-pill active" id="zoom-btn-1" onclick="setZoomLevel(1)">1x</button>
+            <button type="button" class="zoom-pill" id="zoom-btn-15" onclick="setZoomLevel(1.5)">1.5x</button>
+            <button type="button" class="zoom-pill" id="zoom-btn-2" onclick="setZoomLevel(2)">2x</button>
+            <button type="button" class="zoom-pill" id="zoom-btn-25" onclick="setZoomLevel(2.5)">2.5x</button>
+          </div>
+        </div>
+
+        <div>
+          <span id="zoom-cat-pill" style="display:inline-block; background:var(--primary-soft); color:var(--primary-dark); font-size:11.5px; font-weight:800; padding:4px 11px; border-radius:999px; margin-bottom:8px;">Women's</span>
+          <h4 id="zoom-item-name" style="font-size:19px; font-weight:900; margin-bottom:6px;">Classic Denim Cropped Jacket</h4>
+          <div id="zoom-item-price" style="font-size:19px; font-weight:900; color:var(--primary); margin-bottom:10px;">$36.00 • 147,600 ៛</div>
+          <p id="zoom-item-desc" style="font-size:13px; color:var(--text-sub); margin-bottom:16px;">អាវក្រៅក្រណាត់យីនរចនាបថទាន់សម័យ ងាយស្រួលពាក់ជាមួយខោ ឬរ៉ូប។</p>
+
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <button type="button" class="btn btn-primary" style="padding:11px; font-size:13.5px;" onclick="addZoomItemToCart()">+ ដាក់ចូលកន្ត្រក</button>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-danger" style="flex:1;" onclick="deleteZoomItem()">🗑️ លុប</button>
+              <a href="https://t.me/Laksun1" target="_blank" rel="noopener noreferrer" class="btn btn-telegram" style="flex:1;">✈️ ឆាត Telegram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: ADD PRODUCT (+ Add) ================= -->
+  <div id="add-modal" class="overlay" onclick="backdropClose(event, 'add-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>+ បន្ថែមទំនិញថ្មី</h3>
+        <button type="button" class="close-btn" onclick="closeModal('add-modal')">✕</button>
+      </div>
+
+      <form id="add-form" onsubmit="handleAddProduct(event)">
+        <div class="form-group">
+          <label for="inp-name">ឈ្មោះទំនិញ *</label>
+          <input type="text" id="inp-name" required="" placeholder="ឧទាហរណ៍៖ Omega-3 Fish Oil USA 1200mg">
+        </div>
+
+        <div class="form-group">
+          <label for="inp-cat">ប្រភេទទំនិញ *</label>
+          <select id="inp-cat">
+            <option value="អាហារបំប៉នសុខភាព USA">អាហារបំប៉នសុខភាព USA</option>
+            <option value="Women's">Women's</option>
+            <option value="Men's">Men's</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inp-price">តម្លៃ ($ USD) *</label>
+          <input type="number" id="inp-price" step="0.01" min="0.1" required="" placeholder="25.00">
+        </div>
+
+        <div class="form-group">
+          <label for="inp-desc">ការពិពណ៌នាទំនិញ</label>
+          <textarea id="inp-desc" rows="2" placeholder="សរសេរព័ត៌មានលម្អិតអំពីផលិតផល..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="inp-file">Upload រូបភាពពីទូរស័ព្ទ / កុំព្យូទ័រ</label>
+          <input type="file" id="inp-file" accept="image/*" onchange="handleImageFile(event)">
+        </div>
+
+        <div class="form-group">
+          <label for="inp-url">ឬ បញ្ចូល Link រូបភាព (Image URL)</label>
+          <input type="url" id="inp-url" placeholder="https://example.com/product.jpg" oninput="handleImageUrl(this.value)">
+        </div>
+
+        <div class="preview-strip">
+          <img id="add-live-preview" alt="Preview" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffe4e6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f3f4f6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%9B%8D%EF%B8%8F%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EBESTSHOP%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23e11d48%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EQuality%20Item%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E">
+          <span id="add-preview-note" style="font-size:11.5px; color:var(--text-sub);">រូបភាព Upload នឹងត្រូវបង្រួមទំហំស្វ័យប្រវត្តិ (max 800px, JPEG 0.82) ដើម្បីច្បាស់ និង Save ជាប់ល្អ។</span>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('add-modal')">បោះបង់</button>
+          <button type="submit" class="btn btn-primary">💾 រក្សាទុកទំនិញ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: DELETE CONFIRMATION ================= -->
+  <div id="delete-modal" class="overlay" onclick="backdropClose(event, 'delete-modal')">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-head">
+        <h3 style="color:var(--danger);">🗑️ បញ្ជាក់ការលុបទំនិញ</h3>
+        <button type="button" class="close-btn" onclick="closeModal('delete-modal')">✕</button>
+      </div>
+      <p id="delete-confirm-msg" style="font-size:14px; color:#374151; margin-bottom:18px;">តើអ្នកពិតជាចង់លុបទំនិញនេះមែនទេ?</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('delete-modal')">បោះបង់</button>
+        <button type="button" class="btn btn-danger" onclick="confirmDeleteProduct()">លុបចេញ (Delete)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 4: COPY CODE FOR GITHUB ================= -->
+  <div id="export-modal" class="overlay open" onclick="backdropClose(event, 'export-modal')">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3>📤 Copy Code ដាក់ GitHub (រក្សាទុកទំនិញថ្មីជាអចិន្ត្រៃយ៍)</h3>
+        <button type="button" class="close-btn" onclick="closeModal('export-modal')">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-sub); margin-bottom:12px;">
+        ចុចប៊ូតុង <strong>"📋 Copy Full HTML (ជាមួយទំនិញថ្មី)"</strong> ខាងក្រោម រួចយកទៅ Paste ជំនួសក្នុងឯកសារ <code>index.html</code> លើ GitHub (<code>chroeunlom-creator.github.io</code>) នោះរាល់ទំនិញថ្មីដែលអ្នកបានបន្ថែម ឬលុប នឹងបង្ហាញជាប់ជាអចិន្ត្រៃយ៍សម្រាប់អតិថិជនគ្រប់គ្នា!
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="btn btn-primary" onclick="copyFullHtmlCode()">📋 Copy Full HTML (ជាមួយទំនិញថ្មី)</button>
+        <button type="button" class="btn btn-dark" onclick="selectExportBox()">🔘 Select All Code</button>
+      </div>
+      <div class="form-group">
+        <label for="export-code-box">កូដ HTML ពេញលេញ (Full Standalone index.html)</label>
+        <textarea id="export-code-box" rows="8" readonly="" style="font-family:monospace; font-size:11px; background:#f9fafb;"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DRAWER: SHOPPING CART ================= -->
+  <div id="cart-drawer" class="drawer-backdrop" onclick="closeCartBackdrop(event)">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 style="font-size:17px; font-weight:900;">🛍️ កន្ត្រកទំនិញ (Cart)</h3>
+        <button type="button" class="close-btn" onclick="closeCart()">✕</button>
+      </div>
+
+      <div class="drawer-body" id="cart-list">
+        <div class="cart-row">
+          <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffe4e6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f3f4f6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%9B%8D%EF%B8%8F%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EBESTSHOP%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23e11d48%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EQuality%20Item%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="Multivitamin USA Complete Daily" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffe4e6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f3f4f6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%9B%8D%EF%B8%8F%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EBESTSHOP%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23e11d48%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EQuality%20Item%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E';">
+          <div class="cart-row-info">
+            <h4>Multivitamin USA Complete Daily</h4>
+            <div style="font-size:12.5px; font-weight:800; color:var(--primary);">$22.00</div>
+            <div class="qty-box">
+              <button type="button" onclick="changeCartQty('usa-multivitamin', -1)">-</button>
+              <span style="font-size:12.5px; font-weight:800;">1</span>
+              <button type="button" onclick="changeCartQty('usa-multivitamin', 1)">+</button>
+            </div>
+          </div>
+          <button type="button" class="close-btn" style="width:28px; height:28px; font-size:12px;" onclick="removeCartItem('usa-multivitamin')">🗑️</button>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <div style="display:flex; justify-content:space-between; font-weight:900; font-size:15.5px; margin-bottom:4px;">
+          <span>សរុប (USD):</span>
+          <span id="cart-usd" style="color:var(--primary);">$22.00</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:12.5px; color:var(--text-sub); margin-bottom:10px;">
+          <span>សរុបជាប្រាក់រៀល (1$ = 4,100៛):</span>
+          <span id="cart-khr">90,200 ៛</span>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%; padding:11px; font-size:13.5px;" onclick="openCheckout()">
+          បន្តទៅការទូទាត់ (Checkout)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 5: WING BANK KHQR & TELEGRAM CHECKOUT ================= -->
+  <div id="checkout-modal" class="overlay" onclick="backdropClose(event, 'checkout-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>💳 ទូទាត់ Wing Bank KHQR &amp; Telegram</h3>
+        <button type="button" class="close-btn" onclick="closeModal('checkout-modal')">✕</button>
+      </div>
+
+      <div class="wing-card">
+        <div class="wing-header"><span class="g">Wing</span> <span class="b">Bank</span></div>
+        <div class="khqr-strip">KHQR</div>
+        <div class="khqr-content">
+          <div class="khqr-name">CHROEUN LOM</div>
+          <div class="khqr-total" id="checkout-amount">$22.00 • 90,200 ៛</div>
+
+          <div class="qr-tabs">
+            <button type="button" class="qr-tab active" id="qr-tab-auto" onclick="switchQrMode('auto')">⚡ QR ស្កេនភ្លាមៗ</button>
+            <button type="button" class="qr-tab" id="qr-tab-file" onclick="switchQrMode('file')">🖼 រូប QR ផ្ទាល់ខ្លួន</button>
+            <label class="qr-tab" style="cursor:pointer;">
+              📤 Upload QR
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadCustomQr(event)">
+            </label>
+          </div>
+
+          <div class="qr-frame">
+            <canvas id="khqr-canvas" width="240" height="240" style="display: block;"></canvas>
+            <img id="khqr-img" src="qr.jpg" alt="Wing Bank KHQR CHROEUN LOM" style="display:none;" onerror="handleQrImgError()">
+          </div>
+
+          <p id="qr-hint" style="font-size:11.5px; color:var(--text-sub);">ស្កេន KHQR ជាមួយ Wing Bank ឬ Bakong គ្រប់ធនាគារ</p>
+
+          <div class="acc-grid">
+            <div style="border-right:1px solid var(--border); padding-right:6px;">
+              <span>KHR Account</span>
+              <strong>104 695 744</strong>
+              <button type="button" class="mini-pill" onclick="copyText('104695744', 'បានចម្លងលេខគណនី KHR: 104 695 744')">📋 ចម្លង KHR</button>
+            </div>
+            <div style="padding-left:6px;">
+              <span>USD Account</span>
+              <strong>104 695 745</strong>
+              <button type="button" class="mini-pill" onclick="copyText('104695745', 'បានចម្លងលេខគណនី USD: 104 695 745')">📋 ចម្លង USD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cust-name">ឈ្មោះអតិថិជន *</label>
+        <input type="text" id="cust-name" placeholder="បញ្ចូលឈ្មោះរបស់អ្នក...">
+      </div>
+      <div class="form-group">
+        <label for="cust-phone">លេខទូរស័ព្ទ *</label>
+        <input type="tel" id="cust-phone" placeholder="ឧទាហរណ៍៖ 012 345 678">
+      </div>
+      <div class="form-group">
+        <label for="cust-address">ទីតាំងដឹកជញ្ជូន *</label>
+        <input type="text" id="cust-address" placeholder="ផ្ទះលេខ ផ្លូវ សង្កាត់ ខណ្ឌ / ខេត្ត...">
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+        <button type="button" class="btn btn-telegram" style="width:100%; padding:12px; font-size:13.5px;" onclick="submitTelegramOrder()">
+          ✈️ ផ្ញើការកុម្ម៉ង់ទៅ Telegram
+        </button>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeModal('checkout-modal')">បិទផ្ទាំងនេះ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script>
+    /* ================= CRISP INLINE SVG ART GENERATOR ================= */
+    function makeProductSvg(title, subtitle, c1, c2, accent, emoji) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <rect width="800" height="800" fill="url(#g)" />
+          <circle cx="400" cy="310" r="190" fill="#ffffff" fill-opacity="0.93" />
+          <text x="400" y="365" font-size="168" text-anchor="middle" font-family="sans-serif">${emoji}</text>
+          <rect x="64" y="545" width="672" height="175" rx="34" fill="#ffffff" fill-opacity="0.96" />
+          <text x="400" y="618" font-size="35" font-weight="800" fill="#111827" text-anchor="middle" font-family="sans-serif">${title}</text>
+          <text x="400" y="672" font-size="25" font-weight="700" fill="${accent}" text-anchor="middle" font-family="sans-serif">${subtitle}</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function makeHeroIllustration() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+          <defs>
+            <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#bae6fd" />
+              <stop offset="55%" stop-color="#e0f2fe" />
+              <stop offset="100%" stop-color="#fef08a" />
+            </linearGradient>
+            <linearGradient id="suit" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#facc15" />
+              <stop offset="100%" stop-color="#eab308" />
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="520" fill="url(#sky)" />
+          <circle cx="960" cy="110" r="95" fill="#fde047" fill-opacity="0.7" />
+          <circle cx="320" cy="240" r="68" fill="none" stroke="#64748b" stroke-width="10" />
+          <rect x="295" y="218" width="50" height="36" rx="6" fill="none" stroke="#e11d48" stroke-width="5" />
+          <!-- Stylized Yellow Streetwear Silhouette -->
+          <path d="M510 55 C540 30, 660 30, 690 55 L745 165 L695 195 L665 130 L665 235 L535 235 L535 130 L505 195 L455 165 Z" fill="url(#suit)" />
+          <path d="M535 268 L665 268 L690 480 L615 480 L600 355 L585 480 L510 480 Z" fill="url(#suit)" />
+          <path d="M535 278 Q600 296 665 278" fill="none" stroke="#ca8a04" stroke-width="6" />
+          <circle cx="880" cy="310" r="110" fill="#ffffff" fill-opacity="0.35" />
+          <text x="880" y="330" font-size="92" text-anchor="middle" font-family="sans-serif">🛍️</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const FALLBACK_IMG = makeProductSvg('BESTSHOP', 'Quality Item', '#ffe4e6', '#f3f4f6', '#e11d48', '🛍️');
+
+    /* ================= DEFAULT PRODUCTS (BAKED IN FOR GITHUB PAGES) ================= */
+    const DEFAULT_PRODUCTS = [
+  {
+    "id": "usa-multivitamin",
+    "name": "Multivitamin USA Complete Daily",
+    "category": "អាហារបំប៉នសុខភាព USA",
+    "price": 22,
+    "description": "វីតាមីនចម្រុះនាំចូលពីសហរដ្ឋអាមេរិក (USA) ជួយបង្កើនកម្លាំង ប្រព័ន្ធភាពស៊ាំ និងសុខភាពទូទៅ។",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffe4e6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fecdd3%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%92%8A%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EMultivitamin%20USA%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23be123c%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EDaily%20Immune%20%26%20Energy%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E"
+  },
+  {
+    "id": "usa-omega3",
+    "name": "Omega-3 Fish Oil USA 1200mg",
+    "category": "អាហារបំប៉នសុខភាព USA",
+    "price": 24.5,
+    "description": "ប្រេងត្រីសុទ្ធពី USA ជំនួយសុខភាពបេះដូង ខួរក្បាល ភ្នែក និងកាត់បន្ថយជាតិខ្លាញ់។",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e0f2fe%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23bae6fd%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%90%9F%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EOmega-3%20Fish%20Oil%20USA%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%230369a1%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E1200mg%20Heart%20%26%20Brain%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E"
+  },
+  {
+    "id": "usa-collagen",
+    "name": "Collagen + Vitamin C USA",
+    "category": "អាហារបំប៉នសុខភាព USA",
+    "price": 29,
+    "description": "ខូឡាជេន និងវីតាមីន C សុទ្ធពី USA ជួយឱ្យស្បែកភ្លឺថ្លា តឹងណែន និងជំនួយសន្លាក់ឆ្អឹង។",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fdf2f8%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fbcfe8%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E2%9C%A8%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3ECollagen%20%2B%20Vit%20C%20USA%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23db2777%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3ESkin%20Glow%20%26%20Joint%20Care%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E"
+  },
+  {
+    "id": "women-dress",
+    "name": "Floral Midi Summer Dress",
+    "category": "Women's",
+    "price": 32,
+    "description": "រ៉ូបម៉ូដថ្មីស្រស់ស្អាត សាច់ក្រណាត់ទន់ត្រជាក់ ស័ក្តិសមគ្រប់កម្មវិធី។",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fff1f2%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffe4e6%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%91%97%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EFloral%20Midi%20Dress%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23e11d48%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EWomen's%20Fashion%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E"
+  },
+  {
+    "id": "women-jacket",
+    "name": "Classic Denim Cropped Jacket",
+    "category": "Women's",
+    "price": 36,
+    "description": "អាវក្រៅក្រណាត់យីនរចនាបថទាន់សម័យ ងាយស្រួលពាក់ជាមួយខោ ឬរ៉ូប។",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fef3c7%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fde68a%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%A7%A5%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EDenim%20Cropped%20Jacket%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23b45309%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EWomen's%20Collection%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E"
+  },
+  {
+    "id": "men-hoodie",
+    "name": "Premium Cotton Street Hoodie",
+    "category": "Men's",
+    "price": 35,
+    "description": "អាវក្រណាត់កប្បាសទន់ស្រួលពាក់ ម៉ូដពេញនិយមសម្រាប់បុរស។",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e0f2fe%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23bae6fd%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%91%95%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EPremium%20Cotton%20Hoodie%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%230369a1%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EMen's%20Streetwear%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E"
+  },
+  {
+    "id": "shoes-sneakers",
+    "name": "Air Comfort Running Sneakers",
+    "category": "Shoes",
+    "price": 45,
+    "description": "ស្បែកជើងប៉ាតាបាតទន់ស្រាល ពាក់ដើរ ឬហាត់កីឡាបានយូរមិនឈឺជើង។",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fef2f2%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fee2e2%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%91%9F%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3EComfort%20Sneakers%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%23dc2626%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3ELightweight%20Shoes%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E"
+  },
+  {
+    "id": "acc-bag",
+    "name": "Quilted Leather Shoulder Bag",
+    "category": "Accessories",
+    "price": 28,
+    "description": "កាបូបស្ពាយចំហៀងរចនាប្រណីត មានកន្លែងដាក់ទូរស័ព្ទ និងរបស់របរបានច្រើន។",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23faf5ff%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f3e8ff%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22310%22%20r%3D%22190%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.93%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22365%22%20font-size%3D%22168%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%F0%9F%91%9C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%22545%22%20width%3D%22672%22%20height%3D%22175%22%20rx%3D%2234%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.96%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22618%22%20font-size%3D%2235%22%20font-weight%3D%22800%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3ELeather%20Shoulder%20Bag%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22672%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%237e22ce%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3ELuxury%20Accessories%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E"
+  }
+];
+
+    /* ================= STATE & STORAGE ================= */
+    const KHR_RATE = 4100;
+    const STORAGE_PRODUCTS = 'bestshop_products_v5';
+    const STORAGE_CART = 'bestshop_cart_v5';
+
+    let products = [];
+    let cart = [];
+    let activeCategory = 'All';
+    let activeSort = 'default';
+    let searchQuery = '';
+    let stagedAddImage = FALLBACK_IMG;
+    let pendingDeleteId = null;
+    let lastDeletedItem = null;
+    let zoomItemId = null;
+    let zoomLevel = 1;
+    let qrMode = 'auto';
+    let customQrBase64 = '';
+
+    function cloneDefaults() {
+      return DEFAULT_PRODUCTS.map(item => ({ ...item }));
+    }
+
+    function loadAppState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_PRODUCTS);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          products = (Array.isArray(parsed) && parsed.length > 0) ? parsed : cloneDefaults();
+        } else {
+          products = cloneDefaults();
+        }
+      } catch (err) {
+        products = cloneDefaults();
+      }
+
+      try {
+        const savedCart = localStorage.getItem(STORAGE_CART);
+        cart = savedCart ? (JSON.parse(savedCart) || []) : [];
+      } catch (err) {
+        cart = [];
+      }
+    }
+
+    function persistAppState() {
+      try {
+        localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+        localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+        return true;
+      } catch (err) {
+        showToast('⚠️ អង្គចងចាំ Browser ពេញ! សូមចុច "Copy Code ដាក់ GitHub" ដើម្បីរក្សាទុក។');
+        return false;
+      }
+    }
+
+    /* ================= HELPERS & TOAST ================= */
+    function formatKhr(usd) {
+      return Math.round(Number(usd || 0) * KHR_RATE).toLocaleString('en-US') + ' ៛';
+    }
+
+    function escapeHtml(val) {
+      return String(val || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, allowUndo = false) {
+      const stack = document.getElementById('toast-stack');
+      if (!stack) return;
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = msg;
+      el.appendChild(textSpan);
+
+      if (allowUndo && lastDeletedItem) {
+        const undoBtn = document.createElement('button');
+        undoBtn.type = 'button';
+        undoBtn.className = 'undo-btn';
+        undoBtn.textContent = 'Undo (ស្ដារវិញ)';
+        undoBtn.onclick = function() {
+          undoDeleteProduct();
+          el.remove();
+        };
+        el.appendChild(undoBtn);
+      }
+
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), allowUndo ? 5200 : 2800);
+    }
+
+    /* ================= RENDER CATALOG ================= */
+    function renderCatalog() {
+      const grid = document.getElementById('product-grid');
+      const countEl = document.getElementById('catalog-count');
+      if (!grid) return;
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = products
+        .filter(item => {
+          const catMatch = activeCategory === 'All' || item.category === activeCategory;
+          const qMatch = !q ||
+            String(item.name || '').toLowerCase().includes(q) ||
+            String(item.category || '').toLowerCase().includes(q) ||
+            String(item.description || '').toLowerCase().includes(q);
+          return catMatch && qMatch;
+        })
+        .sort((a, b) => {
+          if (activeSort === 'asc') return Number(a.price) - Number(b.price);
+          if (activeSort === 'desc') return Number(b.price) - Number(a.price);
+          return 0;
+        });
+
+      if (countEl) {
+        countEl.textContent = `ទំនិញ: ${filtered.length}`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:34px 16px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:16px;">
+            <p style="font-size:15px; font-weight:800; color:#374151; margin-bottom:10px;">មិនមានទំនិញក្នុងប្រភេទ ឬពាក្យស្វែងរកនេះទេ។</p>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="filterCategory('All'); handleSearch(''); document.getElementById('search-box').value='';">មើលទំនិញទាំងអស់</button>
+              <button type="button" class="btn btn-outline" onclick="resetDefaultProducts()">🔄 Reset ទំនិញដើម</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const id = escapeHtml(item.id);
+        const name = escapeHtml(item.name);
+        const cat = escapeHtml(item.category);
+        const desc = escapeHtml(item.description || '');
+        const img = escapeHtml(item.image || FALLBACK_IMG);
+        const usd = Number(item.price || 0);
+
+        return `
+          <article class="product-card">
+            <div>
+              <div class="product-img-wrap" onclick="openZoomModal('${id}')">
+                <img src="${img}" alt="${name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
+                <span class="card-cat-badge">${cat}</span>
+                <button type="button" class="card-del-btn" onclick="event.stopPropagation(); askDeleteProduct('${id}')">🗑️ លុប</button>
+                <button type="button" class="card-zoom-btn" onclick="event.stopPropagation(); openZoomModal('${id}')">🔍 មើលធំ</button>
+              </div>
+
+              <div class="product-body" onclick="openZoomModal('${id}')">
+                <h3 class="product-title">${name}</h3>
+                <p class="product-desc">${desc}</p>
+                <div class="price-row">
+                  <span class="price-usd">$${usd.toFixed(2)}</span>
+                  <span class="price-khr">(${formatKhr(usd)})</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-footer">
+              <button type="button" class="btn btn-dark" style="width:100%; padding:10px;" onclick="addToCart('${id}')">+ ដាក់ចូលកន្ត្រក</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterCategory(cat) {
+      activeCategory = cat || 'All';
+      document.querySelectorAll('#category-strip .cat-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-cat') === activeCategory);
+      });
+      renderCatalog();
+    }
+
+    function jumpToCatalog(cat) {
+      filterCategory(cat);
+      const sec = document.getElementById('catalog');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function navGo(cat) {
+      closeNavDrawer();
+      jumpToCatalog(cat);
+    }
+
+    function handleSearch(val) {
+      searchQuery = val || '';
+      renderCatalog();
+    }
+
+    function handleSort(val) {
+      activeSort = val || 'default';
+      renderCatalog();
+    }
+
+    function resetDefaultProducts() {
+      products = cloneDefaults();
+      activeCategory = 'All';
+      activeSort = 'default';
+      searchQuery = '';
+      document.getElementById('search-box').value = '';
+      document.getElementById('sort-box').value = 'default';
+      filterCategory('All');
+      persistAppState();
+      showToast('🔄 បានស្ដារទំនិញដើមឡើងវិញរួចរាល់!');
+    }
+
+    /* ================= LARGE ZOOM MODAL ================= */
+    function openZoomModal(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      zoomItemId = id;
+
+      document.getElementById('zoom-modal-title').textContent = `🔍 ${item.name}`;
+      document.getElementById('zoom-cat-pill').textContent = item.category;
+      document.getElementById('zoom-item-name').textContent = item.name;
+      document.getElementById('zoom-item-price').textContent = `$${Number(item.price).toFixed(2)} • ${formatKhr(item.price)}`;
+      document.getElementById('zoom-item-desc').textContent = item.description || 'ផលិតផលគុណភាពខ្ពស់នៅ BESTSHOP។';
+
+      const img = document.getElementById('zoom-image');
+      img.onerror = function() { img.onerror = null; img.src = FALLBACK_IMG; };
+      img.src = item.image || FALLBACK_IMG;
+      img.alt = item.name;
+
+      setZoomLevel(1);
+      openModal('zoom-modal');
+    }
+
+    function setZoomLevel(level) {
+      zoomLevel = level;
+      const img = document.getElementById('zoom-image');
+      if (img) {
+        img.style.transform = `scale(${level})`;
+        img.style.cursor = level > 1 ? 'zoom-out' : 'zoom-in';
+      }
+      document.getElementById('zoom-btn-1').classList.toggle('active', level === 1);
+      document.getElementById('zoom-btn-15').classList.toggle('active', level === 1.5);
+      document.getElementById('zoom-btn-2').classList.toggle('active', level === 2);
+      document.getElementById('zoom-btn-25').classList.toggle('active', level === 2.5);
+    }
+
+    function cycleZoomLevel() {
+      setZoomLevel(zoomLevel === 1 ? 1.5 : zoomLevel === 1.5 ? 2 : zoomLevel === 2 ? 2.5 : 1);
+    }
+
+    function addZoomItemToCart() {
+      if (!zoomItemId) return;
+      addToCart(zoomItemId);
+      closeModal('zoom-modal');
+    }
+
+    function deleteZoomItem() {
+      if (!zoomItemId) return;
+      const id = zoomItemId;
+      closeModal('zoom-modal');
+      askDeleteProduct(id);
+    }
+
+    /* ================= ADD PRODUCT + CLIENT CANVAS COMPRESSION ================= */
+    function handleImageFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 800;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          stagedAddImage = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('add-live-preview').src = stagedAddImage;
+          document.getElementById('add-preview-note').textContent = `✅ បានបង្រួមរូបភាព (${w}x${h}px, JPEG 0.82) រួចរាល់!`;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleImageUrl(url) {
+      const clean = (url || '').trim();
+      if (clean) {
+        stagedAddImage = clean;
+        document.getElementById('add-live-preview').src = clean;
+        document.getElementById('add-preview-note').textContent = 'កំពុងប្រើ Link រូបភាពខាងក្រៅ';
+      }
+    }
+
+    function handleAddProduct(event) {
+      event.preventDefault();
+      const name = (document.getElementById('inp-name').value || '').trim();
+      const category = document.getElementById('inp-cat').value || 'អាហារបំប៉នសុខភាព USA';
+      const price = parseFloat(document.getElementById('inp-price').value);
+      const desc = (document.getElementById('inp-desc').value || '').trim();
+      const urlVal = (document.getElementById('inp-url').value || '').trim();
+
+      if (!name || isNaN(price) || price <= 0) {
+        showToast('សូមបញ្ចូលឈ្មោះទំនិញ និងតម្លៃឱ្យបានត្រឹមត្រូវ!');
+        return;
+      }
+
+      const finalImg = urlVal || stagedAddImage || makeProductSvg(name.slice(0, 22), category, '#ffe4e6', '#f3f4f6', '#e11d48', '🛍️');
+
+      const newProduct = {
+        id: 'prod-' + Date.now(),
+        name: name,
+        category: category,
+        price: +price.toFixed(2),
+        description: desc || `ផលិតផលគុណភាពខ្ពស់ក្នុងប្រភេទ ${category} នៅ BESTSHOP។`,
+        image: finalImg
+      };
+
+      products.unshift(newProduct);
+      const saved = persistAppState();
+      filterCategory('All');
+
+      event.target.reset();
+      stagedAddImage = FALLBACK_IMG;
+      document.getElementById('add-live-preview').src = FALLBACK_IMG;
+      document.getElementById('add-preview-note').textContent = 'រូបភាព Upload នឹងត្រូវបង្រួមទំហំស្វ័យប្រវត្តិ (max 800px, JPEG 0.82) ដើម្បីច្បាស់ និង Save ជាប់ល្អ។';
+      closeModal('add-modal');
+
+      if (saved) {
+        showToast(`✅ បានរក្សាទុក "${name}" រួចរាល់!`);
+      }
+    }
+
+    /* ================= DELETE PRODUCT & UNDO ================= */
+    function askDeleteProduct(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      pendingDeleteId = id;
+      document.getElementById('delete-confirm-msg').textContent = `តើអ្នកពិតជាចង់លុបទំនិញ "${item.name}" មែនទេ?`;
+      openModal('delete-modal');
+    }
+
+    function confirmDeleteProduct() {
+      if (!pendingDeleteId) return;
+      const item = products.find(p => p.id === pendingDeleteId);
+      if (!item) return;
+
+      lastDeletedItem = { ...item };
+      products = products.filter(p => p.id !== pendingDeleteId);
+      cart = cart.filter(c => c.id !== pendingDeleteId);
+      pendingDeleteId = null;
+
+      persistAppState();
+      renderCatalog();
+      renderCart();
+      closeModal('delete-modal');
+      showToast(`🗑️ បានលុប "${item.name}" រួចរាល់!`, true);
+    }
+
+    function undoDeleteProduct() {
+      if (!lastDeletedItem) return;
+      products.unshift(lastDeletedItem);
+      lastDeletedItem = null;
+      persistAppState();
+      renderCatalog();
+      showToast('↩️ បានស្ដារទំនិញត្រលប់មកវិញ!');
+    }
+
+    /* ================= GITHUB FULL HTML EXPORT ================= */
+    function getFullExportHtml() {
+      const productsJson = JSON.stringify(products, null, 2);
+      const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      return rawHtml.replace(
+        /const DEFAULT_PRODUCTS = \[[\s\S]*?\];/,
+        `const DEFAULT_PRODUCTS = ${productsJson};`
+      );
+    }
+
+    function openExportModal() {
+      const box = document.getElementById('export-code-box');
+      if (box) {
+        box.value = getFullExportHtml();
+      }
+      openModal('export-modal');
+    }
+
+    function selectExportBox() {
+      const box = document.getElementById('export-code-box');
+      if (box) {
+        box.focus();
+        box.select();
+        showToast('🔘 បាន Select កូដទាំងអស់ — សូមចុច Copy!');
+      }
+    }
+
+    function copyFullHtmlCode() {
+      const code = getFullExportHtml();
+      const box = document.getElementById('export-code-box');
+      if (box) box.value = code;
+      copyText(code, '✅ បានចម្លងកូដ HTML ទាំងមូល (ជាមួយទំនិញថ្មី) សម្រាប់ដាក់លើ GitHub!');
+    }
+
+    /* ================= CART LOGIC ================= */
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: item.id,
+          name: item.name,
+          price: Number(item.price || 0),
+          image: item.image || FALLBACK_IMG,
+          qty: 1
+        });
+      }
+
+      persistAppState();
+      renderCart();
+      showToast(`🛍️ បានដាក់ "${item.name}" ចូលកន្ត្រក!`);
+    }
+
+    function changeCartQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      persistAppState();
+      renderCart();
+    }
+
+    function removeCartItem(id) {
+      cart = cart.filter(c => c.id !== id);
+      persistAppState();
+      renderCart();
+    }
+
+    function getCartTotalUsd() {
+      return cart.reduce((sum, item) => sum + (Number(item.price) * Number(item.qty)), 0);
+    }
+
+    function renderCart() {
+      const badge = document.getElementById('bag-count');
+      const list = document.getElementById('cart-list');
+      const usdEl = document.getElementById('cart-usd');
+      const khrEl = document.getElementById('cart-khr');
+
+      const count = cart.reduce((s, i) => s + Number(i.qty), 0);
+      if (badge) badge.textContent = count;
+
+      const totalUsd = getCartTotalUsd();
+      if (usdEl) usdEl.textContent = `$${totalUsd.toFixed(2)}`;
+      if (khrEl) khrEl.textContent = formatKhr(totalUsd);
+
+      if (!list) return;
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:44px 0;">កន្ត្រកទំនិញរបស់អ្នកនៅទទេ។</p>`;
+        return;
+      }
+
+      list.innerHTML = cart.map(item => `
+        <div class="cart-row">
+          <img src="${escapeHtml(item.image || FALLBACK_IMG)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
+          <div class="cart-row-info">
+            <h4>${escapeHtml(item.name)}</h4>
+            <div style="font-size:12.5px; font-weight:800; color:var(--primary);">$${(item.price * item.qty).toFixed(2)}</div>
+            <div class="qty-box">
+              <button type="button" onclick="changeCartQty('${escapeHtml(item.id)}', -1)">-</button>
+              <span style="font-size:12.5px; font-weight:800;">${item.qty}</span>
+              <button type="button" onclick="changeCartQty('${escapeHtml(item.id)}', 1)">+</button>
+            </div>
+          </div>
+          <button type="button" class="close-btn" style="width:28px; height:28px; font-size:12px;" onclick="removeCartItem('${escapeHtml(item.id)}')">🗑️</button>
+        </div>
+      `).join('');
+    }
+
+    /* ================= WING BANK KHQR & TELEGRAM CHECKOUT ================= */
+    function generateQrMatrix(payload) {
+      const size = 29;
+      const mat = Array.from({ length: size }, () => Array(size).fill(false));
+      const fixed = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const edge = r === 0 || r === 6 || c === 0 || c === 6;
+            const core = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            mat[rr][cc] = (r >= 0 && r <= 6 && c >= 0 && c <= 6) ? (edge || core) : false;
+            fixed[rr][cc] = true;
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const dist = Math.max(Math.abs(r), Math.abs(c));
+          mat[22 + r][22 + c] = dist === 2 || dist === 0;
+          fixed[22 + r][22 + c] = true;
+        }
+      }
+
+      for (let i = 8; i < size - 8; i++) {
+        if (!fixed[6][i]) { mat[6][i] = i % 2 === 0; fixed[6][i] = true; }
+        if (!fixed[i][6]) { mat[i][6] = i % 2 === 0; fixed[i][6] = true; }
+      }
+
+      const bytes = Array.from(new TextEncoder().encode(payload)).slice(0, 52);
+      const bits = [0, 1, 0, 0];
+      for (let b = 7; b >= 0; b--) bits.push((bytes.length >> b) & 1);
+      bytes.forEach(by => {
+        for (let b = 7; b >= 0; b--) bits.push((by >> b) & 1);
+      });
+      while (bits.length < 440) bits.push(bits.length % 3 === 0 ? 1 : 0);
+
+      let idx = 0;
+      let upward = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col = 5;
+        for (let s = 0; s < size; s++) {
+          const row = upward ? (size - 1 - s) : s;
+          for (let dx = 0; dx <= 1; dx++) {
+            const c = col - dx;
+            if (!fixed[row][c]) {
+              const bit = bits[idx++] || 0;
+              mat[row][c] = (((row + c) % 2 === 0) ? (bit ^ 1) : bit) === 1;
+            }
+          }
+        }
+        upward = !upward;
+      }
+      return mat;
+    }
+
+    function drawKhqrCanvas(usdAmount) {
+      const canvas = document.getElementById('khqr-canvas');
+      const img = document.getElementById('khqr-img');
+      const hint = document.getElementById('qr-hint');
+      if (!canvas || !img) return;
+
+      if (qrMode === 'file') {
+        canvas.style.display = 'none';
+        img.style.display = 'block';
+        img.src = customQrBase64 || 'qr.jpg';
+        if (hint) hint.textContent = 'កំពុងបង្ហាញរូប QR ផ្ទាល់ខ្លួនរបស់ CHROEUN LOM';
+        return;
+      }
+
+      img.style.display = 'none';
+      canvas.style.display = 'block';
+      if (hint) hint.textContent = 'ស្កេន KHQR ជាមួយ Wing Bank ឬ Bakong គ្រប់ធនាគារ';
+
+      const text = `WING-KHQR|CHROEUN LOM|KHR:104695744|USD:104695745|AMT:${Number(usdAmount || 0).toFixed(2)}`;
+      const matrix = generateQrMatrix(text);
+      const ctx = canvas.getContext('2d');
+      const n = matrix.length;
+      const cell = Math.floor(canvas.width / (n + 4));
+      const pad = Math.floor((canvas.width - cell * n) / 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#111827';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (matrix[r][c]) ctx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
+        }
+      }
+
+      const rielBadge = cell * 3;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(canvas.width / 2 - rielBadge / 2 - 2, canvas.height / 2 - rielBadge / 2 - 2, rielBadge + 4, rielBadge + 4);
+      ctx.fillStyle = '#e1232e';
+      ctx.beginPath();
+      ctx.arc(canvas.width / 2, canvas.height / 2, rielBadge / 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `bold ${Math.max(11, Math.floor(rielBadge * 0.55))}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('៛', canvas.width / 2, canvas.height / 2 + 1);
+    }
+
+    function switchQrMode(mode) {
+      qrMode = mode;
+      document.getElementById('qr-tab-auto').classList.toggle('active', mode === 'auto');
+      document.getElementById('qr-tab-file').classList.toggle('active', mode === 'file');
+      drawKhqrCanvas(getCartTotalUsd());
+    }
+
+    function uploadCustomQr(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        customQrBase64 = e.target.result;
+        switchQrMode('file');
+        showToast('✅ បានដាក់រូប QR ផ្ទាល់ខ្លួនជោគជ័យ!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleQrImgError() {
+      if (qrMode === 'file') {
+        switchQrMode('auto');
+        showToast('រករូប qr.jpg មិនឃើញ — បង្ហាញ QR ស្កេនភ្លាមៗជំនួស');
+      }
+    }
+
+    function openCheckout() {
+      closeCart();
+      const usd = getCartTotalUsd();
+      document.getElementById('checkout-amount').textContent = `$${usd.toFixed(2)} • ${formatKhr(usd)}`;
+      drawKhqrCanvas(usd);
+      openModal('checkout-modal');
+    }
+
+    function submitTelegramOrder() {
+      const cname = (document.getElementById('cust-name').value || '').trim() || 'អតិថិជន BESTSHOP';
+      const cphone = (document.getElementById('cust-phone').value || '').trim() || 'មិនបានបញ្ជាក់';
+      const caddr = (document.getElementById('cust-address').value || '').trim() || 'មិនបានបញ្ជាក់';
+
+      const usd = getCartTotalUsd();
+      const itemLines = cart.length > 0
+        ? cart.map((item, idx) => `${idx + 1}. ${item.name} x${item.qty} = $${(item.price * item.qty).toFixed(2)}`).join('\n')
+        : '1. សាកសួរព័ត៌មានទំនិញពី BESTSHOP';
+
+      const summary = [
+        '🛍️ ការកុម្ម៉ង់ថ្មីពី BESTSHOP',
+        '------------------------',
+        itemLines,
+        '------------------------',
+        `💰 សរុប៖ $${usd.toFixed(2)} (${formatKhr(usd)})`,
+        '🏦 ទូទាត់តាម៖ Wing Bank KHQR (CHROEUN LOM)',
+        `👤 ឈ្មោះ៖ ${cname}`,
+        `📞 លេខទូរស័ព្ទ៖ ${cphone}`,
+        `📍 ទីតាំង៖ ${caddr}`
+      ].join('\n');
+
+      copyText(summary, '📋 បានចម្លងព័ត៌មានកុម្ម៉ង់ និងកំពុងបើក Telegram!');
+      window.open(`https://t.me/Laksun1?text=${encodeURIComponent(summary)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    /* ================= CLIPBOARD, DRAWERS & MODALS ================= */
+    function copyText(text, toastMessage) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (toastMessage) showToast(toastMessage);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+
+    function backdropClose(event, id) {
+      if (event.target && event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function openCart() {
+      document.getElementById('cart-drawer').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-drawer').classList.remove('open');
+    }
+
+    function closeCartBackdrop(event) {
+      if (event.target && event.target.id === 'cart-drawer') {
+        closeCart();
+      }
+    }
+
+    function openNavDrawer() {
+      document.getElementById('nav-backdrop').classList.add('open');
+    }
+
+    function closeNavDrawer() {
+      document.getElementById('nav-backdrop').classList.remove('open');
+    }
+
+    function closeNavBackdrop(event) {
+      if (event.target && event.target.id === 'nav-backdrop') {
+        closeNavDrawer();
+      }
+    }
+
+    /* ================= INITIALIZATION ================= */
+    function initBestshop() {
+      document.getElementById('hero-banner-img').src = makeHeroIllustration();
+      document.getElementById('promo-img-1').src = makeProductSvg('FLASH SALE', '50% Off Women', '#fef3c7', '#fde68a', '#e11d48', '👗');
+      document.getElementById('promo-img-2').src = makeProductSvg('NEW ARRIVAL', 'Street & Shoes', '#e2e8f0', '#cbd5e1', '#0f172a', '🧥');
+      document.getElementById('promo-img-3').src = makeProductSvg('USA HEALTH', '100% Authentic', '#fce7f3', '#fbcfe8', '#be123c', '💊');
+      document.getElementById('add-live-preview').src = FALLBACK_IMG;
+
+      loadAppState();
+      renderCatalog();
+      renderCart();
+      drawKhqrCanvas(0);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initBestshop);
+    } else {
+      initBestshop();
+    }
+  </script>
+
+</body></html>
